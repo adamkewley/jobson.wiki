@@ -1,6 +1,7 @@
 This is a **WORK IN PROGRESS**. If you think something is missing or unclear then please submit an update or issue.
 
-- This document contains a set of guidelines and gotchas that must be considered when hosting a Jobson server. The list is not comprehensive and does not cover every possible attack vector that could be abused: no *realistic* software developer can do that. However, this document contains the top-line points that every Jobson user should consider.
+- This document contains a set of guidelines and gotchas that must be considered when hosting a Jobson server. 
+- The list is not comprehensive and does not cover every possible attack vector that could be abused: no *realistic* software developer can document that.
 - These guidelines are not legally binding. Following them does not *guarantee* that you will not be hacked. All software has bugs and security holes that need to be patched over time. 
 - As with any security measure, take **reality** into account. If you are intermittently running a Jobson server on your home computer behind a router for a small home project then make a judgement call. Always ask yourself: "if a hacker started querying my jobs, running things, and maybe even breaching my scripts, how much damage would they do and how inconvenient would it be for me to fix things afterwards".
 
@@ -13,7 +14,7 @@ These points are specifically about administering and securing the Jobson web in
 - Authentication and authorization determines whether a client *actually* gets a positive response to their requests. `guest` authentication will allow *any* client to use the Jobson API. Therefore, with `guest` authentication, *anyone* that can connect to the system can use the system. Non-`guest` authentication methods will reject requests that lack the required credentials. 
 - Jobson does **NOT** provide HTTPS connection encryption. If you are using Jobson over an insecure network (e.g. the internet) then you **MUST** provide an encryption layer over the bare Jobson connection. The recommended way to do this is to host a "user-facing" industry-grade webserver such as Apache/Nginx with encryption enabled and to configure that server to reverse-proxy incoming connections to Jobson. 
 - Realistically, Jobson will never be as secure as industry-grade webservers like Apache or Nginx. Following the above advice guarantees that your user-facing server is: a) *extremely* well tested against attacks and b) has *many* more guides for administration and maintenance. Server technologies evolve over time. Those webservers are regularly updated with security patches because people's jobs and lives depend on them.
-- **Encryption is not authentication**. Any client that can establish an encrypted connection to your server can use the Jobson API subject to the authentication limitations outlined above. Properly securing access to a Jobson server **requires** both encryption (to prevent MITM attacks) and authentication (to prevent *anyone* from running things).
+- **Encryption is not authentication**. Any client that can establish an encrypted connection to your server can use the Jobson API subject to the authentication limitations outlined above. Properly securing access to a Jobson server requires **both** encryption (to prevent MITM attacks) and authentication (to prevent *anyone* from running things).
 
 
 # Securing Your Applications
