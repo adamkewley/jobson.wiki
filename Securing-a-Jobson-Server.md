@@ -19,7 +19,7 @@ These points are specifically about administering and securing the Jobson web in
 
 # Securing Your Applications
 
-- **IMPORTANT**: The top-line thing you **NEED** (as in **NEED**, **NEED**, **NEED**) to keep in mind is that clients are potentially input--either as arguments or files--to your application. 
+- **IMPORTANT**: The top-line thing you **NEED** (as in **NEED**, **NEED**, **NEED**) to keep in mind is that clients are potentially providing input--either as arguments or files--to your application. 
 - Jobson will only check to ensure basic validation constraints such as "yes all the inputs are there", "yes, the input is a string" or "yes, it's one of the options". 
 - Jobson will also ensure that the *correct* arguments, as stipulated in your spec file, are forwarded to your application. 
 - **HOWEVER**, Jobson cannot magically guess what an attack on your *particular* piece of software is. If your job spec stipulates an `expectedInput` of `string`, Jobson--being as unintrusive as possible--will happily allow clients to provide:
